@@ -23,6 +23,12 @@ public class ExampleOpMode_Linear extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
+        /* Left Drive Motor: 0
+           Right Drive Motor: 1
+           Shooter Motor: 2
+           Hex Motor (indexer): 3
+           Servo (agitator):0
+         */
         driveMotor1 = hardwareMap.get(Motor.class, "driveMotor1");
         driveMotor2 = hardwareMap.get(Motor.class,"driveMotor2");
         chassis = new Chassis(driveMotor1, driveMotor2);
