@@ -10,8 +10,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class ExampleOpMode_Linear extends LinearOpMode {
     Motor shootMotor;
     Shooter shooter;
-    Motor driveMotor1;
-    Motor driveMotor2;
+    Motor frontLeftMotor;
+    Motor frontRightMotor;
+    Motor backLeftMotor;
+    Motor backRightMotor;
     Chassis chassis;
     Motor indexMotor;
     Indexer index;
@@ -29,21 +31,24 @@ public class ExampleOpMode_Linear extends LinearOpMode {
            Hex Motor (indexer): 3
            Servo (agitator):0
          */
-        driveMotor1 = hardwareMap.get(Motor.class, "driveMotor1");
-        driveMotor2 = hardwareMap.get(Motor.class,"driveMotor2");
-        chassis = new Chassis(driveMotor1, driveMotor2);
+        frontLeftMotor = new Motor(hardwareMap, "frontLeftMotor");
+        frontRightMotor = new Motor(hardwareMap, "frontRightMotor");
+        backLeftMotor = new Motor(hardwareMap, "backLeftMotor");
+        backRightMotor = new Motor(hardwareMap, "backRightMotor");
+        chassis = new Chassis(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor);
 
-        shootMotor = hardwareMap.get(Motor.class, "ShootMotor");
+        shootMotor = new Motor(hardwareMap, "ShootMotor");
         shooter = new Shooter(shootMotor);
 
-        indexMotor = hardwareMap.get(Motor.class, "IndexerMotor");
+        indexMotor = new Motor(hardwareMap, "IndexerMotor");
         index = new Indexer(indexMotor);
 
-        servo = hardwareMap.get(CRServo.class, "AgitatorServo");
+        servo = new CRServo(hardwareMap, "AgitatorServo");
+
         agitator = new Agitator(servo);
         waitForStart();
 
-        while(opModeIsActive()){
+        while (opModeIsActive()) {
 
             // Get drive data from controller
             forwardSpeed = gamepad1.left_stick_y;
@@ -51,21 +56,25 @@ public class ExampleOpMode_Linear extends LinearOpMode {
             chassis.drive(forwardSpeed, turnSpeed);
 
             // Make the shooter spin
-            if(gamepad2.b) {
-                shootMotor.set(1);
-            } else{
-                shootMotor.set(0);
+            if (gamepad2.right_bumper) {
+                shootMotor.set(-0.8);
+            } else if (gamepad2.left_bumper) {
+                shootMotor.set(-0.7);
+            } else {
+                shootMotor.set(gamepad2.left_stick_y);
             }
-            // Make the indexer and servo spin
-            if (gamepad2.a) {
-                indexMotor.set(1);
+
+            if (gamepad2.x) {
+                indexMotor.set(0.5);
+                servo.set(-1);
+            } else if (gamepad2.a) {
+                indexMotor.set(-0.5);
                 servo.set(1);
             } else {
                 indexMotor.set(0);
                 servo.set(0);
             }
-
-        }
         }
     }
+}
 
