@@ -1,5 +1,5 @@
 package org.firstinspires.ftc.teamcode.ExampleLinearCode;
-import com.arcrobotics.ftclib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
 
 public class Shooter {
 

@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.ExampleLinearCode;
 
-import com.arcrobotics.ftclib.drivebase.MecanumDrive;
-import com.arcrobotics.ftclib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
 
 public class Chassis {
     Motor frontLeftMotor;
@@ -17,8 +17,8 @@ public class Chassis {
         this.Drive = new MecanumDrive(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor);
     }
 
-    public void drive(double forwardSpeed, double turnSpeed) {
-        Drive.arcadeDrive(forwardSpeed, turnSpeed);
+    public void drive(double forwardSpeed, double turnSpeed, double strafeSpeed, double gyroAngle) {
+        Drive.driveFieldCentric(forwardSpeed, turnSpeed, strafeSpeed, gyroAngle);
     }
 }
 

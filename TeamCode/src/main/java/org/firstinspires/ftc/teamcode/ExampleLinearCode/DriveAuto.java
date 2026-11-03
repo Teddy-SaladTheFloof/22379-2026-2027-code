@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.ExampleLinearCode;
-import com.arcrobotics.ftclib.command.WaitCommand;
-import com.arcrobotics.ftclib.hardware.motors.CRServo;
-import com.arcrobotics.ftclib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.command.WaitCommand;
+import com.seattlesolvers.solverslib.hardware.motors.CRServo;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -34,12 +34,12 @@ public class DriveAuto extends LinearOpMode {
 
         while (opModeIsActive()) {
             // Drive out of starting zone
-            chassis.drive(-0.9, 0.01);
+            chassis.drive(-0.9, 0.01, 0, 0);
             /* Wait enough time to drive out of zone before stopping.
              Test for exact values */
             new WaitCommand(waitTime);
             // Stop driving
-            chassis.drive(0,0);
+            chassis.drive(0,0, 0, 0);
         }
     }
 }

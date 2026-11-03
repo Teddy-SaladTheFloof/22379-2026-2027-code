@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.ExampleLinearCode;
-import com.arcrobotics.ftclib.command.WaitCommand;
-import com.arcrobotics.ftclib.hardware.motors.CRServo;
-import com.arcrobotics.ftclib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.command.WaitCommand;
+import com.seattlesolvers.solverslib.hardware.motors.CRServo;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -46,10 +46,10 @@ public class RedAuto extends LinearOpMode {
             shooter.shootMotor.set(-0.9);
             sleep(5000);
             // Drive out of starting zone
-            chassis.drive(0.5, 0);
+            chassis.drive(0.5, 0,0,0);
             sleep(1500);
             // Stop driving
-            chassis.drive(0, 0);
+            chassis.drive(0, 0,0,0);
 
             for (int i = 0; i <= 3; i++) {
                 index.indexMotor.set(-0.5);
@@ -68,9 +68,9 @@ public class RedAuto extends LinearOpMode {
             /* Wait enough time to drive out of zone before stopping.
              Test for exact values */
 
-            chassis.drive(-0.5, -0.3);
+            chassis.drive(-0.5, -0.3,0,0);
             sleep(800);
-            chassis.drive(0,0);
+            chassis.drive(0,0,0,0);
         }
     }
 }

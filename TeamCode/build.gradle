@@ -22,10 +22,13 @@ android {
         jniLibs.useLegacyPackaging true
     }
 }
-
+repositories {
+    maven {
+        url "https://repo.dairy.foundation/releases"
+    }
+}
 dependencies {
     implementation project(':FtcRobotController')
-    implementation 'org.ftclib.ftclib:vision:2.1.0' // vision
-    implementation 'org.ftclib.ftclib:core:2.1.1' // core
+    implementation 'org.solverslib:core:0.3.6' // vision
     implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.0"));
 }
