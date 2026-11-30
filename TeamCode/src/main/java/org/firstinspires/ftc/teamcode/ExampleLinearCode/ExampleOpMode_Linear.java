@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.ExampleLinearCode;
 
+import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
 import com.seattlesolvers.solverslib.hardware.motors.CRServo;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -24,16 +25,13 @@ public class ExampleOpMode_Linear extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
-        /* Left Drive Motor: 0
-           Right Drive Motor: 1
-           Shooter Motor: 2
-           Hex Motor (indexer): 3
-           Servo (agitator):0
+        /*
          */
-        frontLeftMotor = new Motor(hardwareMap, "frontLeftMotor");
-        frontRightMotor = new Motor(hardwareMap, "frontRightMotor");
-        backLeftMotor = new Motor(hardwareMap, "backLeftMotor");
-        backRightMotor = new Motor(hardwareMap, "backRightMotor");
+        MecanumDrive drive = new MecanumDrive(
+                new Motor(hardwareMap, "frontLeftMotor"),
+                new Motor(hardwareMap, "frontRightMotor"),
+                new Motor(hardwareMap, "backLeftMotor"),
+                new Motor(hardwareMap, "backRightMotor"));
         chassis = new Chassis(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor);
 
         imu = hardwareMap.get(IMU.class, "imu");
