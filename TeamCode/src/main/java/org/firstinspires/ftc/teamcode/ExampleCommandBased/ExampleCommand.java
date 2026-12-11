@@ -1,13 +1,14 @@
 package org.firstinspires.ftc.teamcode.ExampleCommandBased;
 
-import com.arcrobotics.ftclib.command.CommandBase;
+import com.seattlesolvers.solverslib.command.CommandBase;
+import com.seattlesolvers.solverslib.command.Subsystem;
 
 public class ExampleCommand extends CommandBase {
     ExampleSubsystem subsystem;
     public ExampleCommand(ExampleSubsystem subsystem){
         //Init objects here and add requirements
         this.subsystem = subsystem;
-        addRequirements(subsystem);
+        addRequirements((Subsystem) subsystem);
     }
 
     @Override

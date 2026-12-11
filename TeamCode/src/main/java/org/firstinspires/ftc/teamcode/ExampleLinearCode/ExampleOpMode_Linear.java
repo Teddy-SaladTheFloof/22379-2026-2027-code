@@ -27,24 +27,23 @@ public class ExampleOpMode_Linear extends LinearOpMode {
 
         /*
          */
-        MecanumDrive drive = new MecanumDrive(
-                new Motor(hardwareMap, "frontLeftMotor"),
-                new Motor(hardwareMap, "frontRightMotor"),
-                new Motor(hardwareMap, "backLeftMotor"),
-                new Motor(hardwareMap, "backRightMotor"));
+        frontLeftMotor = new Motor(hardwareMap, "frontLeftMotor");
+        frontRightMotor = new Motor(hardwareMap, "frontRightMotor");
+        backLeftMotor = new Motor(hardwareMap, "backLeftMotor");
+        backRightMotor = new Motor(hardwareMap, "backRightMotor");
         chassis = new Chassis(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor);
 
         imu = hardwareMap.get(IMU.class, "imu");
 
-        shootMotor = new Motor(hardwareMap, "ShootMotor");
-        shooter = new Shooter(shootMotor);
+        //shootMotor = new Motor(hardwareMap, "ShootMotor");
+      //  shooter = new Shooter(shootMotor);
 
-        intakeMotor = new Motor(hardwareMap, "intakeMotor");
+       // intakeMotor = new Motor(hardwareMap, "intakeMotor");
 
-        indexMotor = new Motor(hardwareMap, "IndexerMotor");
-        index = new Indexer(indexMotor);
+       // indexMotor = new Motor(hardwareMap, "IndexerMotor");
+       // index = new Indexer(indexMotor);
 
-        servo = new CRServo(hardwareMap, "AgitatorServo");
+       // servo = new CRServo(hardwareMap, "AgitatorServo");
 
         agitator = new Agitator(servo);
         waitForStart();
@@ -58,7 +57,7 @@ public class ExampleOpMode_Linear extends LinearOpMode {
             gyroAngle = imu.getRobotYawPitchRollAngles().getYaw();
             chassis.drive(forwardSpeed, turnSpeed, strafeSpeed, gyroAngle);
 
-            // Make the shooter spin
+            /* Make the shooter spin
             if (gamepad2.right_bumper) {
                 shootMotor.set(-0.8);
             } else if (gamepad2.left_bumper) {
@@ -72,17 +71,17 @@ public class ExampleOpMode_Linear extends LinearOpMode {
             } else {
                 intakeMotor.set(0);
             }
-
-            if (gamepad2.x) {
-                indexMotor.set(0.5);
-                servo.set(-1);
-            } else if (gamepad2.a) {
-                indexMotor.set(-0.5);
-                servo.set(1);
-            } else {
-                indexMotor.set(0);
-                servo.set(0);
-            }
+*/
+         //   if (gamepad2.x) {
+           //     indexMotor.set(0.5);
+             //   servo.set(-1);
+           // } else if (gamepad2.a) {
+             //   indexMotor.set(-0.5);
+               // servo.set(1);
+           // } else {
+             //   indexMotor.set(0);
+             //   servo.set(0);
+           // }
         }
     }
 }

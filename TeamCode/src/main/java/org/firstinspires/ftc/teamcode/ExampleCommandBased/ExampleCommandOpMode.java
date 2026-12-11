@@ -1,8 +1,8 @@
 package org.firstinspires.ftc.teamcode.ExampleCommandBased;
 
 
-import com.arcrobotics.ftclib.command.CommandOpMode;
-import com.arcrobotics.ftclib.gamepad.GamepadEx;
+import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp (name = "Example Command OpMode", group = "R3P2 Examples")

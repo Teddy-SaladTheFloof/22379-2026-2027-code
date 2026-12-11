@@ -8,17 +8,20 @@ public class Chassis {
     Motor frontRightMotor;
     Motor backLeftMotor;
     Motor backRightMotor;
-    MecanumDrive Drive;
+    MecanumDrive drive;
     public Chassis(Motor frontLeftMotor, Motor frontRightMotor, Motor backLeftMotor, Motor backRightMotor) {
         this.frontLeftMotor = frontLeftMotor;
         this.frontRightMotor = frontRightMotor;
         this.backLeftMotor = backLeftMotor;
         this.backRightMotor = backRightMotor;
-        this.Drive = new MecanumDrive(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor);
+        this.drive = new MecanumDrive(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor);
     }
 
     public void drive(double forwardSpeed, double turnSpeed, double strafeSpeed, double gyroAngle) {
-        Drive.driveFieldCentric(forwardSpeed, turnSpeed, strafeSpeed, gyroAngle);
+        backRightMotor.setInverted(true);
+        frontRightMotor.setInverted(true);
+        drive.driveFieldCentric(strafeSpeed, forwardSpeed, turnSpeed, gyroAngle);
+
     }
 }
 
